@@ -1,5 +1,7 @@
 # A closed 12×12 knight's tour with magic rows, columns and both diagonals
 
+[![DOI](https://zenodo.org/badge/github/1514037816.svg)](https://doi.org/10.5281/zenodo.25693455)
+
 A knight visits every cell of a 12×12 board once and ends one move away from where it started. The cells are numbered 1 to 144 in the order of the visit. In this tour every row, every column and both main diagonals add up to 870.
 
 Many texts call a tour "magic" when only its rows and columns have the same sum. Here "fully magic" means that both main diagonals have it too.
@@ -84,8 +86,15 @@ The search is random. With random seeds 1 to 4 it took between 17 seconds and 5 
 - **George Jelliss** posed the question and showed that a related symmetric type of tour can never have magic diagonals.
 - **Awani Kumar** found the four earlier fully magic 12×12 tours that Jelliss lists. Kumar's closed magic tours were the starting point of our first attempts.
 - **Guenter Stertenbrink** described a [method for symmetric closed magic tours](https://knighttours.createaforum.com/magic-tours/a-method-to-create-symmetric-closed-magic-knight-tours-on-4m4n-rectangles/) in March 2024. It builds a tour from two parts and their mirrored, turned and reversed copies, eight parts in all. The centred starting tours used here have the same structure. The difference here is the next step: the search moves some rectangles off centre and still keeps every row and column at 870, which makes magic diagonals possible.
-- **Claude** (Anthropic's AI model) worked out the method and wrote the programs.
 
 If you know an earlier example, please open an issue and I will correct this page.
+
+## How AI was used
+
+This project was developed under my direction with extensive assistance from Claude (Anthropic): the search method, the Python and C++ code, running the search, and drafting the texts. OpenAI Codex checked the tour with its own program and found mistakes in the code and texts, which are now fixed.
+
+I suggested magic knight's tours as the topic, decided to run this search, ran `check.py` on my own computer, and searched for earlier examples, with Claude's help. I reviewed the problem statement, code and writeup, and I take full responsibility for this repository.
+
+The tour is mechanically checked by `check.py`. There is no Lean proof here.
 
 Author: Evgenii Pavlov

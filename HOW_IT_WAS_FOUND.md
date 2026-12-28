@@ -40,11 +40,7 @@ Unknown. Every run so far ended at this same tour, apart from turning, mirroring
 Random changes to closed magic tours published by Awani Kumar. That search reached more than 16,000 different pairs of diagonal sums. The closest tour was off by 4 in total over both diagonals.
 
 **What did the AI do?**
-Claude, an AI model made by Anthropic, proposed the method, wrote the programs, ran the search and drafted these texts.
-
-I suggested looking at magic knight's tours and decided to run this search. I ran `check.py` on my own computer, and it confirmed the tour. With Claude's help, I also looked for earlier examples on Google Scholar, arXiv, Zenodo, in Jelliss's book and in the tour lists on magictour.free.fr, and found none.
-
-I decided to publish this, and I am responsible for any mistakes.
+See "How AI was used" in [README.md](README.md).
 
 **Is it really the first?**
 Searches on 27 December 2026, including Google Scholar, arXiv, Zenodo, GitHub and the tour lists on magictour.free.fr, found no earlier example.
