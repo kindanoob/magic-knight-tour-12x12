@@ -1,7 +1,5 @@
 # A closed 12×12 knight's tour with magic rows, columns and both diagonals
 
-[![DOI](https://zenodo.org/badge/github/1514037816.svg)](https://doi.org/10.5281/zenodo.25693455)
-
 A knight visits every cell of a 12×12 board once and ends one move away from where it started. The cells are numbered 1 to 144 in the order of the visit. In this tour every row, every column and both main diagonals add up to 870.
 
 Many texts call a tour "magic" when only its rows and columns have the same sum. Here "fully magic" means that both main diagonals have it too.
