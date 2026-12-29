@@ -6,7 +6,7 @@ A knight visits every cell of a 12×12 board once and ends one move away from wh
 
 Many texts call a tour "magic" when only its rows and columns have the same sum. Here "fully magic" means that both main diagonals have it too.
 
-This appears to be the first closed tour of this kind on the 12×12 board, which is also the smallest board where one can exist. I found no earlier example. It was found on 27 December 2026 with the help of Claude (AI).
+This appears to be the first closed tour of this kind on the 12×12 board, which is also the smallest square board where one can exist. I found no earlier example. It was found on 27 December 2026 with the help of Claude (AI).
 
 ![The tour](tour.png)
 
@@ -30,7 +30,8 @@ It is still fully magic if you start counting at 73 instead of 1.
 ## The question it answers
 
 - George Jelliss, [Knight's Tour Notes 9: Magic](https://www.mayhematics.com/ktn/KTN9_Magic.pdf) (2019), page 68: "A question still unanswered is: can diagonal magic be achieved in a 12×12 closed tour?" The same question is on the older web page [12 by 12 Magic Knight's Tours](https://www.mayhematics.com/t/md.htm).
-- Carlos Rivera, [Prime Puzzles 1141](https://www.primepuzzles.net/puzzles/puzz_1141.htm), asks for a closed magic 12×12 tour.
+- Awani Kumar, [Games and Puzzles Journal 42](https://www.mayhematics.com/j/gpj42.htm) (2005), an article about the 12×12 board, asks whether there is a closed tour with magic rows, columns and both diagonals. In [issue 32](https://www.mayhematics.com/j/gpj32.htm) (2004) Kumar had already written that such a tour "has remained elusive".
+- Carlos Rivera, [Prime Puzzles 1141](https://www.primepuzzles.net/puzzles/puzz_1141.htm), asks for a closed 12×12 tour with magic rows, columns and both diagonals.
 
 Jelliss lists four earlier fully magic 12×12 tours, all found by [Awani Kumar in 2003](https://www.mayhematics.com/j/gpj26.htm). None of them is closed. On larger boards closed ones were already known, such as the 32×32 tour by H. E. de Vasa from 1956 (page 78 of the same book).
 
@@ -39,7 +40,7 @@ Jelliss lists four earlier fully magic 12×12 tours, all found by [Awani Kumar i
 - **Odd sides:** a knight changes colour with every move, so a closed tour needs an even number of cells.
 - **2×2 and 4×4:** no knight's tour exists at all.
 - **6×6 and 10×10:** when the side is 2 more than a multiple of 4, no knight's tour has magic rows and columns ([Jelliss, 2003, Theorem 4](https://mayhematics.com/t/mg.htm)).
-- **8×8:** a full computer search in 2003 by Jean-Charles Meyrignac, Hugues Mackay and Guenter Stertenbrink found 140 tours with magic rows and columns. A tour and its turned, mirrored and reversed versions are counted as one. [None has two magic diagonals](https://mathworld.wolfram.com/news/2003-08-06/magictours).
+- **8×8:** a full computer search in 2003 by Jean-Charles Meyrignac, Hugues Mackay and Guenter Stertenbrink found 140 tours with magic rows and columns. A tour and its turned, mirrored and reversed versions are counted as one. [None has two magic diagonals](https://mathworld.wolfram.com/news/2003-08-06/magictours). The [full list](http://magictour.free.fr/mkts) is public, and [Yann Denef](http://ydenef.free.fr/english/index_fren.htm) found the same 140 tours with a separate program.
 
 ## Check it yourself
 
@@ -49,7 +50,7 @@ You need Python 3 and nothing else. In this folder:
 python check.py
 ```
 
-It prints all 26 sums and then `CORRECT`. To check another file, add its name, for example `python check.py found.txt`.
+It prints all 26 sums and then `CORRECT`. To check another file, add its name, for example `python check.py found.txt`. On Linux or macOS the command may be `python3` instead of `python`.
 
 ## Find it again
 
@@ -67,7 +68,7 @@ g++ -O3 -std=c++17 -o search search.cpp
 ./search
 ```
 
-The search is random. With random seeds 1 to 4 it took between 17 seconds and 5 minutes on one core. To try another random seed, add a number, for example `.\search.exe 2`. The result is saved in `found.txt`. It can be the same tour turned, mirrored, walked backwards or numbered from another starting cell.
+The search is random. With random seeds 1 to 4 it usually took between 10 seconds and 5 minutes on one core. A slower or busy computer needs longer (up to 14 minutes in one test), and another compiler can need a different time for the same seed. To try another random seed, add a number, for example `.\search.exe 2`. The result is saved in `found.txt`. It can be the same tour turned, mirrored, walked backwards or numbered from another starting cell.
 
 ## Files
 
@@ -83,15 +84,15 @@ The search is random. With random seeds 1 to 4 it took between 17 seconds and 5 
 
 ## Credits
 
-- **George Jelliss** posed the question and showed that a related symmetric type of tour can never have magic diagonals.
+- **George Jelliss** and **Awani Kumar** both asked the question. Jelliss also showed that a related symmetric type of tour can never have magic diagonals.
 - **Awani Kumar** found the four earlier fully magic 12×12 tours that Jelliss lists. Kumar's closed magic tours were the starting point of our first attempts.
-- **Guenter Stertenbrink** described a [method for symmetric closed magic tours](https://knighttours.createaforum.com/magic-tours/a-method-to-create-symmetric-closed-magic-knight-tours-on-4m4n-rectangles/) in March 2024. It builds a tour from two parts and their mirrored, turned and reversed copies, eight parts in all. The centred starting tours used here have the same structure. The difference here is the next step: the search moves some rectangles off centre and still keeps every row and column at 870, which makes magic diagonals possible.
+- **Guenter Stertenbrink** described a [method for symmetric closed magic tours](https://knighttours.createaforum.com/magic-tours/a-method-to-create-symmetric-closed-magic-knight-tours-on-4m4n-rectangles/) in March 2024. It builds a tour from two parts and their mirrored, turned and reversed copies, eight parts in all. The centred starting tours used here are of the same type. Stertenbrink's [file of such 12×12 tours](http://magictour.free.fr/cxc.mtn), also from March 2024, holds 27,319 different ones, and all 300 starting tours that we compared are in it. The difference here is the next step: the search moves some rectangles off centre and still keeps every row and column at 870, which makes magic diagonals possible.
 
 If you know an earlier example, please open an issue and I will correct this page.
 
 ## How AI was used
 
-This project was developed under my direction with extensive assistance from Claude (Anthropic): the search method, the Python and C++ code, running the search, and drafting the texts. OpenAI Codex checked the tour with its own program and found mistakes in the code and texts, which are now fixed.
+This project was developed under my direction with extensive assistance from Claude (Anthropic): the search method, the Python and C++ code, running the search, and drafting the texts. OpenAI Codex checked the tour with its own program and found mistakes in the code and texts, which are now fixed. After publication, a separate Claude session checked the tour, the programs, the sources and the texts again, and its corrections are in version 1.0.1.
 
 I suggested magic knight's tours as the topic, decided to run this search, ran `check.py` on my own computer, and searched for earlier examples, with Claude's help. I reviewed the problem statement, code and writeup, and I take full responsibility for this repository.
 

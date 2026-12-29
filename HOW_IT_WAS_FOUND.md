@@ -4,7 +4,7 @@
 
 The tour is built from 36 rectangles. Each rectangle puts four numbers on its corners, chosen so that the numbers in one row or one column always pair up to the same few sums. The program also keeps the right mix of these pairs in every row and column. Together this makes every row and column add up to 870 by simple counting, so only the two diagonals are left to chance.
 
-The easy tours of this kind have every rectangle centred on the board, but their diagonals can never both work. So the program starts from a centred tour, moves a few rectangles off centre, and keeps going as long as the result is still a closed knight's tour. For each new tour it also tries starting the count at 37, 73 or 109 instead of 1, and checks all 26 sums each time. After thousands of such tours, one had both diagonals equal to 870. In that tour only four of the 36 rectangles are off centre.
+The easy tours of this kind have every rectangle centred on the board, but neither of their diagonals can ever be 870. So the program starts from a centred tour, moves a few rectangles off centre, and keeps going as long as the result is still a closed knight's tour. For each new tour it also tries starting the count at 37, 73 or 109 instead of 1, and checks all 26 sums each time. After about 2,000 to 100,000 such tours, depending on the random seed, one had both diagonals equal to 870. In that tour only four of the 36 rectangles are off centre.
 
 ## The rectangles
 
@@ -25,7 +25,7 @@ The rows and columns need two more conditions, which the program also requires:
 ## Questions people may ask
 
 **Why can't a fully centred tour work?**
-In a centred tour, the numbers x and x + 72 always stand in opposite cells. A diagonal then holds six such pairs, so its sum is 2 × (six numbers added up) + 432. All cells of a diagonal have the same colour, and a knight changes colour with every move, so those six numbers are all odd or all even. Their sum is even, which makes the diagonal sum divisible by 4. But 870 is not divisible by 4. George Jelliss gave a similar argument for a related symmetric type and concluded that a solution must break the symmetry.
+In a centred tour, the numbers x and x + 72 always stand in opposite cells. A diagonal then holds six such pairs, so its sum is 2 × (six numbers added up) + 432. All cells of a diagonal have the same colour, and a knight changes colour with every move, so those six numbers are all odd or all even. Their sum is even, which makes the diagonal sum divisible by 4. But 870 is not divisible by 4. This holds for each diagonal on its own. It also holds if the count starts at another cell, because opposite cells still differ by 72. George Jelliss gave a similar argument for a related symmetric type and concluded that a solution must break the symmetry.
 
 **How do we know the tour is correct?**
 Run `check.py`. It checks that every number from 1 to 144 appears once, that each step is a knight's move (also from 144 back to 1), and that all 26 sums are 870. You can also check it by hand.
@@ -34,10 +34,10 @@ Run `check.py`. It checks that every number from 1 to 144 appears once, that eac
 No. There are far too many. The program searches at random inside this one family.
 
 **Is it the only one?**
-Unknown. Every run so far ended at this same tour, apart from turning, mirroring, walking it backwards, and starting the count at another cell. Tours outside this family were not searched in the same way.
+Unknown. Every run so far, including random seeds 1 to 9, ended at this same tour, apart from turning, mirroring, walking it backwards, and starting the count at another cell. Tours outside this family were not searched in the same way.
 
 **What was tried first and did not work?**
-Random changes to closed magic tours published by Awani Kumar. That search reached more than 16,000 different pairs of diagonal sums. The closest tour was off by 4 in total over both diagonals.
+Random changes to closed magic tours published by Awani Kumar. That search reached more than 16,000 different pairs of diagonal sums. The closest tour was off by 4 in total over both diagonals. The program and data of this first attempt are not included here.
 
 **What did the AI do?**
 See "How AI was used" in [README.md](README.md).

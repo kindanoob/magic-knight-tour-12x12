@@ -20,9 +20,9 @@
 // So rows and columns only need counting. The diagonals are left to the search.
 //
 // THE SEARCH
-// 1. symmetricTour() builds tours in which every rectangle is centred on the board
+// 1. Symmetric::build() builds tours in which every rectangle is centred on the board
 //    (r2 = 11-r, c2 = 11-c). Their diagonals can never be 870: see HOW_IT_WAS_FOUND.md.
-// 2. walk() then removes a few rectangles at a time, lists the ways to put others in
+// 2. Walk::step() then removes a few rectangles at a time, lists the ways to put others in
 //    their place, and picks one at random. The new rectangles need not be centred.
 //    Every tour on the way has exact rows and columns; only the diagonals change.
 
@@ -228,6 +228,10 @@ bool fullyMagic(const Grid& g) {
 int main(int argc, char** argv) {
     unsigned long long seed = argc > 1 ? std::strtoull(argv[1], nullptr, 10) : 1;
     double limit = argc > 2 ? std::atof(argv[2]) : 1e9;
+    if (!(limit > 0)) {
+        std::cout << "The time limit must be a number of seconds above 0.\n";
+        return 2;
+    }
     rng.seed(seed);
     for (int x = 0; x < CELLS; x++) for (int y = 0; y < CELLS; y++) if (knight(x, y)) moves[x].push_back(y);
     for (int x = 0; x < CELLS; x++) reach[0][x][x] = true;
@@ -247,7 +251,7 @@ int main(int argc, char** argv) {
     while (seconds() < limit) {
         walk.start(symmetric.build());
         starts++;
-        for (int i = 0; i < 2000; i++) {
+        for (int i = 0; i < 2000 && seconds() < limit; i++) {
             if (!walk.step()) continue;
             changes++;
             for (int shift = 0; shift < CELLS; shift += 36) {
@@ -274,5 +278,6 @@ int main(int argc, char** argv) {
             std::cerr << int(shown) << " s, " << starts << " starting tours, " << changes << " changes\n";
         }
     }
-    std::cout << "Nothing found in " << limit << " seconds. Try another seed.\n";
+    std::cout << "Nothing found in " << limit << " seconds, and found.txt was not changed. Try another seed.\n";
+    return 2;
 }

@@ -7,7 +7,7 @@ import sys
 name = sys.argv[1] if len(sys.argv) > 1 else "tour.txt"
 print("Checking", name)
 try:
-    grid = [[int(x) for x in line.split()] for line in open(name) if line.strip()]
+    grid = [[int(x) for x in line.split()] for line in open(name, encoding="utf-8-sig") if line.strip()]
 except (OSError, ValueError) as error:                           # no such file, or something that is not a number
     sys.exit(f"WRONG: {error}")
 
