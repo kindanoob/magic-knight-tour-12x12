@@ -94,7 +94,7 @@ If you know an earlier example, please open an issue and I will correct this pag
 
 This project was developed under my direction with extensive assistance from Claude (Anthropic): the search method, the Python and C++ code, running the search, and drafting the texts. OpenAI Codex checked the tour with its own program and found mistakes in the code and texts, which are now fixed. After publication, a separate Claude session checked the tour, the programs, the sources and the texts again, and its corrections are in version 1.0.1.
 
-I suggested magic knight's tours as the topic, decided to run this search, ran `check.py` on my own computer, and searched for earlier examples, with Claude's help. I reviewed the problem statement, code and writeup, and I take full responsibility for this repository.
+I suggested magic knight's tours as the topic, decided to run this search, ran `check.py` on my own computer, and searched for earlier examples, with Claude's help. I read the problem statement and the texts, and I looked through the code. I did not check every line of the code myself. I take full responsibility for this repository.
 
 The tour is mechanically checked by `check.py`. There is no Lean proof here.
 
