@@ -35,6 +35,8 @@ It is still fully magic if you start counting at 73 instead of 1.
 
 Jelliss lists four earlier fully magic 12×12 tours, all found by [Awani Kumar in 2003](https://www.mayhematics.com/j/gpj26.htm). None of them is closed. On larger boards closed ones were already known, such as the 32×32 tour by H. E. de Vasa from 1956 (page 78 of the same book).
 
+**Update, January 2027:** such tours exist for every board whose side is a multiple of 4, from 12 up, and for no other. The proof is in [magic-knight-tours-all-sizes](https://github.com/kindanoob/magic-knight-tours-all-sizes).
+
 ## Why no smaller board works
 
 - **Odd sides:** a knight changes colour with every move, so a closed tour needs an even number of cells.
